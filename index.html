@@ -171,6 +171,13 @@
 
       <!-- 試聽按鈕 -->
       <div class="pt-2">
+        <div class="mb-2">
+          <div class="flex justify-between text-xs font-medium text-slate-600">
+            <span>試聽進度（可拖拉）</span>
+            <span id="seekLabel" class="font-mono text-slate-900">0.0 / 0.0 秒</span>
+          </div>
+          <input id="seekSlider" type="range" min="0" max="30" step="0.1" value="0" class="w-full" />
+        </div>
         <button id="previewBtn" type="button" class="w-full py-3.5 rounded-2xl bg-slate-900 text-white font-semibold text-sm flex items-center justify-center gap-2 hover:bg-slate-800 active:scale-[0.98] transition shadow-sm">
           <svg id="playIcon" class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
             <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/>
@@ -347,6 +354,7 @@
         startSlider.max = totalSec.toFixed(1);
         endSlider.max = totalSec.toFixed(1);
         startSlider.value = 0;
+        seekSlider.value = 0;
         endSlider.value = Math.min(totalSec, MAX_RINGTONE_DURATION).toFixed(1);
 
         // 重設效果滑桿
@@ -464,6 +472,10 @@
       const widthPct = (dur / total) * 100;
       selectionOverlay.style.left = `${leftPct}%`;
       selectionOverlay.style.width = `${widthPct}%`;
+
+      const changedLength = seekSlider.max !== dur.toFixed(1);
+      seekSlider.max = dur.toFixed(1);
+      showPosition(changedSlider || changedLength ? 0 : parseFloat(seekSlider.value));
     }
 
     startSlider.addEventListener('input', () => {
@@ -528,7 +540,29 @@
       showToast(`已自動最佳化音量至 ${recommendedPct}%`);
     });
 
-    // 停止試聽
+    // 試聽進度（相對於裁切起點的秒數）
+    const seekSlider = document.getElementById('seekSlider');
+    const seekLabel = document.getElementById('seekLabel');
+    let resumeAfterSeek = false;
+
+    function showPosition(pos) {
+      const start = parseFloat(startSlider.value);
+      const len = parseFloat(endSlider.value) - start;
+      seekSlider.value = pos;
+      seekLabel.textContent = `${pos.toFixed(1)} / ${len.toFixed(1)} 秒`;
+      playhead.style.left = `${((start + pos) / decodedBuffer.duration) * 100}%`;
+      playhead.classList.toggle('hidden', !isPlaying && pos === 0);
+    }
+
+    seekSlider.addEventListener('input', () => {
+      if (isPlaying) { resumeAfterSeek = true; stopPreview(); }
+      showPosition(parseFloat(seekSlider.value));
+    });
+    seekSlider.addEventListener('change', () => {
+      if (resumeAfterSeek) { resumeAfterSeek = false; previewBtn.click(); }
+    });
+
+    // 停止試聽（保留目前位置）
     function stopPreview() {
       if (previewSource) {
         try {
@@ -539,7 +573,6 @@
       isPlaying = false;
       previewBtnText.textContent = '試聽裁切後效果';
       playIcon.innerHTML = '<path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/>';
-      playhead.classList.add('hidden');
       if (playAnimationId) {
         cancelAnimationFrame(playAnimationId);
         playAnimationId = null;
@@ -571,48 +604,45 @@
       const gainNode = ctx.createGain();
       const now = ctx.currentTime;
 
-      // 淡入淡出包絡線
-      if (fadeIn > 0) {
-        gainNode.gain.setValueAtTime(0.0001, now);
-        gainNode.gain.linearRampToValueAtTime(gainVal, now + fadeIn);
-      } else {
-        gainNode.gain.setValueAtTime(gainVal, now);
-      }
-
+      // 從目前進度開始，淡入淡出依位置換算
+      let pos = parseFloat(seekSlider.value);
+      if (pos >= duration - 0.1) pos = 0;
+      const inLevel = fadeIn > 0 ? Math.min(1, pos / fadeIn) : 1;
+      const outLevel = fadeOut > 0 ? Math.min(1, (duration - pos) / fadeOut) : 1;
+      gainNode.gain.setValueAtTime(gainVal * Math.min(inLevel, outLevel), now);
+      if (pos < fadeIn) gainNode.gain.linearRampToValueAtTime(gainVal, now + fadeIn - pos);
       if (fadeOut > 0) {
-        gainNode.gain.setValueAtTime(gainVal, now + duration - fadeOut);
-        gainNode.gain.linearRampToValueAtTime(0.0001, now + duration);
+        if (pos < duration - fadeOut) gainNode.gain.setValueAtTime(gainVal, now + duration - fadeOut - pos);
+        gainNode.gain.linearRampToValueAtTime(0.0001, now + duration - pos);
       }
 
       source.connect(gainNode);
       gainNode.connect(ctx.destination);
 
-      source.start(now, startSec, duration);
+      source.start(now, startSec + pos, duration - pos);
       previewSource = source;
       isPlaying = true;
-      playStartTime = now;
-      previewBtnText.textContent = '停止試聽';
+      playStartTime = now - pos;
+      previewBtnText.textContent = '暫停試聽';
       playIcon.innerHTML = '<rect x="5" y="4" width="4" height="12" rx="1"/><rect x="11" y="4" width="4" height="12" rx="1"/>';
       playhead.classList.remove('hidden');
 
-      const total = decodedBuffer.duration;
+      // 播完回到開頭
+      function finish() {
+        stopPreview();
+        showPosition(0);
+      }
       function updatePlayhead() {
         if (!isPlaying) return;
         const elapsed = ctx.currentTime - playStartTime;
-        const currentPos = startSec + elapsed;
-        if (currentPos >= endSec) {
-          stopPreview();
-          return;
-        }
-        playhead.style.left = `${(currentPos / total) * 100}%`;
+        if (elapsed >= duration) return finish();
+        showPosition(elapsed);
         playAnimationId = requestAnimationFrame(updatePlayhead);
       }
       updatePlayhead();
 
       source.onended = () => {
-        if (isPlaying && previewSource === source) {
-          stopPreview();
-        }
+        if (isPlaying && previewSource === source) finish();
       };
     });
 
