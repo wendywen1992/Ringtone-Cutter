@@ -302,12 +302,13 @@
     function getAudioContext() {
       // 讓 iPhone 靜音模式下也能試聽
       if (navigator.audioSession) navigator.audioSession.type = 'playback';
-      if (!audioCtx) {
+      if (!audioCtx || audioCtx.state === 'closed') {
         const AudioContextClass = window.AudioContext || window.webkitAudioContext;
         audioCtx = new AudioContextClass();
       }
-      if (audioCtx.state === 'suspended') {
-        audioCtx.resume();
+      // iOS 另有 interrupted 狀態（來電、鎖屏、切換 App）
+      if (audioCtx.state !== 'running') {
+        audioCtx.resume().catch(() => {});
       }
       return audioCtx;
     }
@@ -563,13 +564,40 @@
     });
 
     // 停止試聽（保留目前位置）
-    function stopPreview() {
-      if (previewSource) {
-        try {
-          previewSource.stop();
-        } catch (e) {}
-        previewSource = null;
+    // 試聽用一般音訊播放器，鎖屏後比 Web Audio 穩定
+    const player = new Audio();
+    let previewUrl = null;
+
+    // 同步算出裁切＋音量＋淡入淡出，保住點擊當下的播放權限
+    function buildPreviewBlob() {
+      const sr = decodedBuffer.sampleRate;
+      const from = Math.floor(parseFloat(startSlider.value) * sr);
+      const to = Math.min(decodedBuffer.length, Math.floor(parseFloat(endSlider.value) * sr));
+      const length = to - from;
+      const dur = length / sr;
+      const gain = parseFloat(gainSlider.value) / 100;
+      const fadeIn = Math.min(parseFloat(fadeInSlider.value), dur / 2);
+      const fadeOut = Math.min(parseFloat(fadeOutSlider.value), dur / 2);
+      const channels = [];
+      for (let ch = 0; ch < decodedBuffer.numberOfChannels; ch++) {
+        const data = decodedBuffer.getChannelData(ch).slice(from, to);
+        for (let i = 0; i < length; i++) {
+          const t = i / sr;
+          let k = gain;
+          if (t < fadeIn) k *= t / fadeIn;
+          if (dur - t < fadeOut) k *= (dur - t) / fadeOut;
+          data[i] *= k;
+        }
+        channels.push(data);
       }
+      return audioBufferToWavBlob({
+        numberOfChannels: channels.length, sampleRate: sr, length,
+        getChannelData: (ch) => channels[ch]
+      });
+    }
+
+    function stopPreview() {
+      player.pause();
       isPlaying = false;
       previewBtnText.textContent = '試聽裁切後效果';
       playIcon.innerHTML = '<path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/>';
@@ -580,6 +608,15 @@
     }
 
     // 試聽裁切＋音量＋淡入淡出效果
+    // 離開頁面後丟掉舊引擎（iOS 回來後可能顯示正常卻無聲）
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) return;
+      stopPreview();
+      if (!audioCtx || exportM4aBtn.disabled) return;
+      audioCtx.close().catch(() => {});
+      audioCtx = null;
+    });
+
     previewBtn.addEventListener('click', () => {
       if (!decodedBuffer) {
         showToast('請先匯入影片或音檔', true);
@@ -589,61 +626,37 @@
         stopPreview();
         return;
       }
+      if (navigator.audioSession) navigator.audioSession.type = 'playback';
 
-      const ctx = getAudioContext();
-      const startSec = parseFloat(startSlider.value);
-      const endSec = parseFloat(endSlider.value);
-      const duration = endSec - startSec;
-      const gainVal = parseFloat(gainSlider.value) / 100;
-      const fadeIn = Math.min(parseFloat(fadeInSlider.value), duration / 2);
-      const fadeOut = Math.min(parseFloat(fadeOutSlider.value), duration / 2);
-
-      const source = ctx.createBufferSource();
-      source.buffer = decodedBuffer;
-
-      const gainNode = ctx.createGain();
-      const now = ctx.currentTime;
-
-      // 從目前進度開始，淡入淡出依位置換算
+      const duration = parseFloat(endSlider.value) - parseFloat(startSlider.value);
       let pos = parseFloat(seekSlider.value);
       if (pos >= duration - 0.1) pos = 0;
-      const inLevel = fadeIn > 0 ? Math.min(1, pos / fadeIn) : 1;
-      const outLevel = fadeOut > 0 ? Math.min(1, (duration - pos) / fadeOut) : 1;
-      gainNode.gain.setValueAtTime(gainVal * Math.min(inLevel, outLevel), now);
-      if (pos < fadeIn) gainNode.gain.linearRampToValueAtTime(gainVal, now + fadeIn - pos);
-      if (fadeOut > 0) {
-        if (pos < duration - fadeOut) gainNode.gain.setValueAtTime(gainVal, now + duration - fadeOut - pos);
-        gainNode.gain.linearRampToValueAtTime(0.0001, now + duration - pos);
-      }
 
-      source.connect(gainNode);
-      gainNode.connect(ctx.destination);
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+      previewUrl = URL.createObjectURL(buildPreviewBlob());
+      player.src = previewUrl;
+      player.onloadedmetadata = () => { player.currentTime = pos; };
 
-      source.start(now, startSec + pos, duration - pos);
-      previewSource = source;
       isPlaying = true;
-      playStartTime = now - pos;
       previewBtnText.textContent = '暫停試聽';
       playIcon.innerHTML = '<rect x="5" y="4" width="4" height="12" rx="1"/><rect x="11" y="4" width="4" height="12" rx="1"/>';
       playhead.classList.remove('hidden');
 
-      // 播完回到開頭
       function finish() {
         stopPreview();
         showPosition(0);
       }
       function updatePlayhead() {
         if (!isPlaying) return;
-        const elapsed = ctx.currentTime - playStartTime;
-        if (elapsed >= duration) return finish();
-        showPosition(elapsed);
+        if (player.currentTime > 0) showPosition(Math.min(duration, player.currentTime));
         playAnimationId = requestAnimationFrame(updatePlayhead);
       }
-      updatePlayhead();
-
-      source.onended = () => {
-        if (isPlaying && previewSource === source) finish();
-      };
+      player.onended = finish;
+      player.play().then(updatePlayhead).catch((err) => {
+        if (err.name === 'AbortError') return;
+        stopPreview();
+        showToast('無法播放，請再按一次試聽', true);
+      });
     });
 
     // 將裁切區間與效果算成新的 AudioBuffer
