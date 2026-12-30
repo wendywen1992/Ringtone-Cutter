@@ -808,5 +808,27 @@
       }
     });
   </script>
+  <script>
+    // iOS Safari 備援：攔截點兩下放大（雙指縮放不受影響）
+    (() => {
+      let lastTap = 0, x = 0, y = 0;
+      document.addEventListener('touchstart', (e) => {
+        x = e.touches[0].clientX; y = e.touches[0].clientY;
+      }, { passive: true });
+      document.addEventListener('touchend', (e) => {
+        const t = e.changedTouches[0];
+        // 滑動不算點擊
+        if (Math.hypot(t.clientX - x, t.clientY - y) > 10) { lastTap = 0; return; }
+        const now = Date.now();
+        const isDouble = now - lastTap < 350;
+        lastTap = now;
+        if (!isDouble || e.target.closest('input') || !e.cancelable) return;
+        e.preventDefault();
+        // preventDefault 會吃掉點擊，需補觸發，連按按鈕才有效
+        const el = e.target.closest('button, label');
+        if (el) el.click();
+      }, { passive: false });
+    })();
+  </script>
 </body>
 </html>
