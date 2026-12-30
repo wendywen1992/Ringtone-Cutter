@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; media-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="在本機處理 iPhone 螢幕錄影，裁切 30 秒內鈴聲並匯出 WAV／M4A，完全不上傳檔案。" />
+  <meta name="theme-color" content="#2563eb" />
+  <title>鈴聲裁切小工具｜螢幕錄影轉 iPhone 鈴聲</title>
+  <style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.bottom-0{bottom:0}.bottom-5{bottom:1.25rem}.left-1\/2{left:50%}.top-0{top:0}.z-20{z-index:20}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-4{margin-top:1rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-28{height:7rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-8{height:2rem}.h-full{height:100%}.min-h-screen{min-height:100vh}.w-0\.5{width:.125rem}.w-10{width:2.5rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-8{width:2rem}.w-\[90\%\]{width:90%}.w-full{width:100%}.max-w-\[160px\]{max-width:160px}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes spin{to{transform:rotate(1turn)}}.animate-spin{animation:spin 1s linear infinite}.cursor-pointer{cursor:pointer}.resize{resize:both}.list-inside{list-style-position:inside}.list-decimal{list-style-type:decimal}.list-disc{list-style-type:disc}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.overflow-hidden,.truncate{overflow:hidden}.truncate{text-overflow:ellipsis;white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-x-2{border-left-width:2px;border-right-width:2px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138/var(--tw-border-opacity,1))}.border-blue-400{--tw-border-opacity:1;border-color:rgb(96 165 250/var(--tw-border-opacity,1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208/var(--tw-border-opacity,1))}.border-indigo-200{--tw-border-opacity:1;border-color:rgb(199 210 254/var(--tw-border-opacity,1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240/var(--tw-border-opacity,1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225/var(--tw-border-opacity,1))}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59/var(--tw-border-opacity,1))}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36/var(--tw-bg-opacity,1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235/var(--tw-bg-opacity,1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255/var(--tw-bg-opacity,1))}.bg-blue-500\/25{background-color:rgba(59,130,246,.25)}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235/var(--tw-bg-opacity,1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245/var(--tw-bg-opacity,1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255/var(--tw-bg-opacity,1))}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(225 29 72/var(--tw-bg-opacity,1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/90{background-color:hsla(0,0%,100%,.9)}.p-3{padding:.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-12{padding-bottom:3rem}.pb-6{padding-bottom:1.5rem}.pt-2{padding-top:.5rem}.pt-3{padding-top:.75rem}.pt-5{padding-top:1.25rem}.text-center{text-align:center}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-.025em}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14/var(--tw-text-opacity,1))}.text-blue-100{--tw-text-opacity:1;color:rgb(219 234 254/var(--tw-text-opacity,1))}.text-blue-500{--tw-text-opacity:1;color:rgb(59 130 246/var(--tw-text-opacity,1))}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235/var(--tw-text-opacity,1))}.text-blue-700{--tw-text-opacity:1;color:rgb(29 78 216/var(--tw-text-opacity,1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87/var(--tw-text-opacity,1))}.text-indigo-500{--tw-text-opacity:1;color:rgb(99 102 241/var(--tw-text-opacity,1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(67 56 202/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.opacity-25{opacity:.25}.opacity-75{opacity:.75}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-lg,.shadow-sm{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.outline{outline-style:solid}.backdrop-blur{--tw-backdrop-blur:blur(8px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.selection\:bg-blue-200 ::-moz-selection{--tw-bg-opacity:1;background-color:rgb(191 219 254/var(--tw-bg-opacity,1))}.selection\:bg-blue-200 ::selection{--tw-bg-opacity:1;background-color:rgb(191 219 254/var(--tw-bg-opacity,1))}.selection\:bg-blue-200::-moz-selection{--tw-bg-opacity:1;background-color:rgb(191 219 254/var(--tw-bg-opacity,1))}.selection\:bg-blue-200::selection{--tw-bg-opacity:1;background-color:rgb(191 219 254/var(--tw-bg-opacity,1))}.hover\:border-blue-400:hover{--tw-border-opacity:1;border-color:rgb(96 165 250/var(--tw-border-opacity,1))}.hover\:bg-blue-50\/50:hover{background-color:rgba(239,246,255,.5)}.hover\:bg-blue-700:hover{--tw-bg-opacity:1;background-color:rgb(29 78 216/var(--tw-bg-opacity,1))}.hover\:bg-indigo-100:hover{--tw-bg-opacity:1;background-color:rgb(224 231 255/var(--tw-bg-opacity,1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240/var(--tw-bg-opacity,1))}.hover\:bg-slate-800:hover{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.focus\:ring-blue-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(59 130 246/var(--tw-ring-opacity,1))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95}.active\:scale-95:active,.active\:scale-\[0\.98\]:active{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:scale-\[0\.98\]:active{--tw-scale-x:0.98;--tw-scale-y:0.98}.active\:scale-\[0\.99\]:active{--tw-scale-x:0.99;--tw-scale-y:0.99;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width:640px){.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Noto Sans TC', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* 自訂滑桿樣式，方便手機手指拖曳 */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 32px;
+      background: linear-gradient(#e2e8f0, #e2e8f0) center / 100% 8px no-repeat;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #2563eb;
+      cursor: pointer;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.35);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #2563eb;
+      cursor: pointer;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.35);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen pb-12 selection:bg-blue-200">
+  <!-- 頂部標題區 -->
+  <header class="sticky top-0 z-20 bg-white/90 backdrop-blur border-b border-slate-200 px-4 py-3">
+    <div class="max-w-lg mx-auto flex items-center justify-between">
+      <div>
+        <h1 class="text-lg font-bold tracking-tight text-slate-900 flex items-center gap-2">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-blue-600 text-white text-sm">♪</span>
+          鈴聲裁切小工具
+        </h1>
+        <p class="text-xs text-slate-500">本機處理・專為 iPhone 螢幕錄影設計</p>
+      </div>
+      <span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+        隱私安全
+      </span>
+    </div>
+  </header>
+
+  <main class="max-w-lg mx-auto px-4 pt-5 space-y-5">
+    <!-- 訊息提示條（取代 alert） -->
+    <div id="toast" role="status" style="bottom: calc(20px + env(safe-area-inset-bottom, 0px))" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-md px-4 py-3 rounded-2xl shadow-lg text-sm font-medium text-white bg-slate-900 transition-all duration-300">
+    </div>
+
+    <p id="inAppHint" class="hidden rounded-2xl bg-amber-50 border border-amber-200 p-3 text-xs text-amber-800">目前是 App 內建瀏覽器，下載可能失敗。請改用 Safari 開啟本頁。</p>
+
+    <!-- 步驟 1：匯入影片 / 音檔 -->
+    <section class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="font-semibold text-base text-slate-800">1. 匯入螢幕錄影短片</h2>
+        <span id="fileBadge" class="hidden text-xs font-medium text-blue-600 bg-blue-50 px-2.5 py-1 rounded-full truncate max-w-[160px]"></span>
+      </div>
+
+      <label id="dropZone" for="fileInput" class="flex flex-col items-center justify-center w-full py-8 px-4 border-2 border-dashed border-slate-300 rounded-2xl bg-slate-50 hover:bg-blue-50/50 hover:border-blue-400 active:scale-[0.99] transition cursor-pointer text-center">
+        <svg class="w-10 h-10 text-blue-500 mb-2" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+        </svg>
+        <p class="text-sm font-semibold text-slate-700">點此從相簿或檔案選取影片</p>
+        <p class="text-xs text-slate-500 mt-1">支援 .MOV / .MP4 / .M4A / .MP3（建議 100MB、2 分鐘以內）</p>
+        <input id="fileInput" type="file" accept="video/*,audio/*,.mov,.mp4,.m4a,.mp3,.wav" class="hidden" />
+      </label>
+
+      <!-- 載入中狀態 -->
+      <div id="loadingState" class="hidden mt-4 flex items-center justify-center gap-2 text-sm text-blue-600 font-medium">
+        <svg class="animate-spin h-4 w-4 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+        </svg>
+        <span>正在抽取音軌並分析波形...</span>
+      </div>
+    </section>
+
+    <!-- 步驟 2：波形與 30 秒裁切區 -->
+    <section id="editorSection" class="hidden bg-white rounded-3xl p-5 shadow-sm border border-slate-200 space-y-5">
+      <div class="flex items-center justify-between">
+        <h2 class="font-semibold text-base text-slate-800">2. 裁切片段（上限 30 秒）</h2>
+        <span id="durationBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700">
+          長度：0.0 秒
+        </span>
+      </div>
+
+      <!-- 波形預覽 Canvas -->
+      <div class="relative w-full h-28 bg-slate-900 rounded-2xl overflow-hidden border border-slate-800">
+        <canvas id="waveformCanvas" class="w-full h-full block"></canvas>
+        <!-- 選取區間遮罩 -->
+        <div id="selectionOverlay" class="absolute top-0 bottom-0 bg-blue-500/25 border-x-2 border-blue-400 pointer-events-none"></div>
+        <!-- 播放頭 -->
+        <div id="playhead" class="hidden absolute top-0 bottom-0 w-0.5 bg-amber-400 pointer-events-none"></div>
+      </div>
+
+      <!-- 起點 / 終點控制 -->
+      <div class="space-y-4">
+        <div>
+          <div class="flex justify-between text-xs font-medium text-slate-600 mb-1.5">
+            <span>開始時間</span>
+            <span id="startTimeLabel" class="font-mono text-slate-900">0.0 秒</span>
+          </div>
+          <input id="startSlider" type="range" min="0" max="10" step="0.1" value="0" class="w-full" />
+          <div class="grid grid-cols-2 gap-3 mt-1"><button type="button" data-nudge="start" data-step="-0.1" class="py-2 rounded-lg bg-slate-100 text-xs font-medium text-slate-700 active:scale-95">−0.1 秒</button><button type="button" data-nudge="start" data-step="0.1" class="py-2 rounded-lg bg-slate-100 text-xs font-medium text-slate-700 active:scale-95">+0.1 秒</button></div>
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs font-medium text-slate-600 mb-1.5">
+            <span>結束時間</span>
+            <span id="endTimeLabel" class="font-mono text-slate-900">0.0 秒</span>
+          </div>
+          <input id="endSlider" type="range" min="0" max="10" step="0.1" value="10" class="w-full" />
+          <div class="grid grid-cols-2 gap-3 mt-1"><button type="button" data-nudge="end" data-step="-0.1" class="py-2 rounded-lg bg-slate-100 text-xs font-medium text-slate-700 active:scale-95">−0.1 秒</button><button type="button" data-nudge="end" data-step="0.1" class="py-2 rounded-lg bg-slate-100 text-xs font-medium text-slate-700 active:scale-95">+0.1 秒</button></div>
+        </div>
+      </div>
+
+      <!-- 音質與音量處理 -->
+      <div class="pt-3 border-t border-slate-100 space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-semibold text-slate-800">音量放大 & 淡入淡出</h3>
+          <button id="autoNormalizeBtn" type="button" class="text-xs font-medium px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 active:scale-95 transition">
+            自動最佳化音量
+          </button>
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs font-medium text-slate-600 mb-1.5">
+            <span>音量增益（螢幕錄影常偏小）</span>
+            <span id="gainLabel" class="font-mono text-slate-900">100%</span>
+          </div>
+          <input id="gainSlider" type="range" min="50" max="300" step="10" value="100" class="w-full" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <div class="flex justify-between text-xs font-medium text-slate-600 mb-1.5">
+              <span>淡入</span>
+              <span id="fadeInLabel" class="font-mono text-slate-900">0.5s</span>
+            </div>
+            <input id="fadeInSlider" type="range" min="0" max="3" step="0.1" value="0.5" class="w-full" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-medium text-slate-600 mb-1.5">
+              <span>淡出</span>
+              <span id="fadeOutLabel" class="font-mono text-slate-900">1.0s</span>
+            </div>
+            <input id="fadeOutSlider" type="range" min="0" max="3" step="0.1" value="1.0" class="w-full" />
+          </div>
+        </div>
+      </div>
+
+      <!-- 試聽按鈕 -->
+      <div class="pt-2">
+        <button id="previewBtn" type="button" class="w-full py-3.5 rounded-2xl bg-slate-900 text-white font-semibold text-sm flex items-center justify-center gap-2 hover:bg-slate-800 active:scale-[0.98] transition shadow-sm">
+          <svg id="playIcon" class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/>
+          </svg>
+          <span id="previewBtnText">試聽裁切後效果</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 步驟 3：匯出音檔 -->
+    <section id="exportSection" class="hidden bg-white rounded-3xl p-5 shadow-sm border border-slate-200 space-y-4">
+      <h2 class="font-semibold text-base text-slate-800">3. 匯出音檔</h2>
+
+      <div>
+        <label for="fileNameInput" class="block text-xs font-medium text-slate-600 mb-1">輸出檔名</label>
+        <input id="fileNameInput" type="text" value="my_ringtone" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <button id="exportWavBtn" type="button" class="w-full py-3.5 px-4 rounded-2xl bg-blue-600 text-white font-semibold text-sm hover:bg-blue-700 active:scale-[0.98] transition shadow-sm flex flex-col items-center justify-center">
+          <span>匯出 WAV</span>
+          <span class="text-[11px] font-normal text-blue-100 mt-0.5">給 GarageBand 用</span>
+        </button>
+
+        <button id="exportM4aBtn" type="button" class="w-full py-3.5 px-4 rounded-2xl bg-indigo-50 text-indigo-700 border border-indigo-200 font-semibold text-sm hover:bg-indigo-100 active:scale-[0.98] transition flex flex-col items-center justify-center">
+          <span>匯出 M4A</span>
+          <span class="text-[11px] font-normal text-indigo-500 mt-0.5">iOS 26 可直接設鈴聲</span>
+        </button>
+      </div>
+
+      <!-- GarageBand 匯入小抄 -->
+      <div class="mt-2 p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-600 space-y-1.5 leading-relaxed">
+        <p class="font-semibold text-slate-800">下載後如何設為 iPhone 鈴聲？</p>
+        <p><strong>iOS 26 以上：</strong>匯出 M4A → 在「檔案」App 長按音檔 → 分享 → 更多 → <strong>用作鈴聲</strong>（Use as Ringtone）。</p>
+        <p class="font-semibold">舊版 iOS 用 GarageBand：</p>
+        <ol class="list-decimal list-inside space-y-1">
+          <li>打開 <strong>GarageBand</strong> → 任選樂器 → 切換到「軌道檢視」。</li>
+          <li>點右上角 <strong>循環樂段</strong> 圖示 →「檔案」→ 選擇剛下載的音檔並拖進軌道。</li>
+          <li>點左上角存成「我的樂曲」→ 長按專案 → <strong>共享 → 鈴聲</strong> 即可套用！</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 隱私與部署說明（適合 GitHub Pages 公開使用） -->
+    <section class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200 text-xs text-slate-600 leading-relaxed space-y-2">
+      <p class="font-semibold text-slate-800">隱私與安全說明</p>
+      <ul class="list-disc list-inside space-y-1">
+        <li>所有處理皆在你的瀏覽器本機完成，<strong>不會上傳任何影片或音檔</strong>。</li>
+        <li>建議使用較短的螢幕錄影（2 分鐘、100MB 以內），避免手機記憶體不足。</li>
+        <li>本工具適合部署於 GitHub Pages 等靜態網站，無後端、無資料庫。</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="max-w-lg mx-auto px-4 pt-2 pb-6 text-center text-[11px] text-slate-400">
+    純前端本機工具・開源友善
+  </footer>
+
+  <script>
+    // 全域狀態
+    let audioCtx = null;
+    let decodedBuffer = null;
+    let previewSource = null;
+    let isPlaying = false;
+    let playAnimationId = null;
+    let playStartTime = 0;
+    let resizeTimer = null;
+    const MAX_RINGTONE_DURATION = 30; // iPhone 鈴聲上限 30 秒
+    const WARN_DURATION_SEC = 120;    // 超過此長度提出警告
+    const WARN_SIZE_MB = 100;         // 超過此大小提出警告
+
+    // DOM 參考
+    const fileInput = document.getElementById('fileInput');
+    const fileBadge = document.getElementById('fileBadge');
+    const loadingState = document.getElementById('loadingState');
+    const editorSection = document.getElementById('editorSection');
+    const exportSection = document.getElementById('exportSection');
+    const waveformCanvas = document.getElementById('waveformCanvas');
+    const selectionOverlay = document.getElementById('selectionOverlay');
+    const playhead = document.getElementById('playhead');
+
+    const startSlider = document.getElementById('startSlider');
+    const endSlider = document.getElementById('endSlider');
+    const startTimeLabel = document.getElementById('startTimeLabel');
+    const endTimeLabel = document.getElementById('endTimeLabel');
+    const durationBadge = document.getElementById('durationBadge');
+
+    const gainSlider = document.getElementById('gainSlider');
+    const gainLabel = document.getElementById('gainLabel');
+    const fadeInSlider = document.getElementById('fadeInSlider');
+    const fadeInLabel = document.getElementById('fadeInLabel');
+    const fadeOutSlider = document.getElementById('fadeOutSlider');
+    const fadeOutLabel = document.getElementById('fadeOutLabel');
+    const autoNormalizeBtn = document.getElementById('autoNormalizeBtn');
+
+    const previewBtn = document.getElementById('previewBtn');
+    const previewBtnText = document.getElementById('previewBtnText');
+    const playIcon = document.getElementById('playIcon');
+
+    const fileNameInput = document.getElementById('fileNameInput');
+    const exportWavBtn = document.getElementById('exportWavBtn');
+    const exportM4aBtn = document.getElementById('exportM4aBtn');
+    const toastEl = document.getElementById('toast');
+
+    if (/ Line\/|FBAN|FBAV|Instagram/.test(navigator.userAgent)) {
+      document.getElementById('inAppHint').classList.remove('hidden');
+    }
+
+    // 顯示提示訊息（不使用 alert）
+    let toastTimer = null;
+    function showToast(msg, isError = false) {
+      toastEl.textContent = msg;
+      toastEl.className = `fixed bottom-5 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-md px-4 py-3 rounded-2xl shadow-lg text-sm font-medium text-white transition-all duration-300 text-center ${isError ? 'bg-rose-600' : 'bg-slate-900'}`;
+      toastEl.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.add('hidden');
+      }, 3600);
+    }
+
+    // 初始化 AudioContext（iOS Safari 需要在使用者互動後建立或 resume）
+    function getAudioContext() {
+      // 讓 iPhone 靜音模式下也能試聽
+      if (navigator.audioSession) navigator.audioSession.type = 'playback';
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    // 檔案匯入處理
+    fileInput.addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      stopPreview();
+      fileBadge.textContent = file.name;
+      fileBadge.classList.remove('hidden');
+      loadingState.classList.remove('hidden');
+      editorSection.classList.add('hidden');
+      exportSection.classList.add('hidden');
+
+      // 預設輸出檔名為原檔名去副檔名
+      const baseName = file.name.replace(/\.[^/.]+$/, '');
+      fileNameInput.value = `${baseName}_ringtone`;
+
+      // 檔案大小警告（不阻擋，僅提示）
+      const sizeMB = file.size / (1024 * 1024);
+      if (sizeMB > WARN_SIZE_MB) {
+        showToast(`檔案約 ${sizeMB.toFixed(0)}MB，可能造成手機記憶體不足，建議先剪短再匯入`);
+      }
+
+      try {
+        const ctx = getAudioContext();
+        const arrayBuffer = await file.arrayBuffer();
+        // 解碼影片或音檔內的音軌
+        decodedBuffer = await ctx.decodeAudioData(arrayBuffer);
+
+        const totalSec = decodedBuffer.duration;
+        if (totalSec < 0.5) {
+          throw new Error('音訊長度過短（小於 0.5 秒）');
+        }
+
+        // 長度警告
+        if (totalSec > WARN_DURATION_SEC) {
+          showToast(`音訊約 ${Math.round(totalSec)} 秒，建議使用 2 分鐘以內的短片，避免記憶體壓力`);
+        }
+
+        // 設定滑桿範圍
+        startSlider.max = totalSec.toFixed(1);
+        endSlider.max = totalSec.toFixed(1);
+        startSlider.value = 0;
+        endSlider.value = Math.min(totalSec, MAX_RINGTONE_DURATION).toFixed(1);
+
+        // 重設效果滑桿
+        gainSlider.value = 100;
+        gainLabel.textContent = '100%';
+        fadeInSlider.value = Math.min(0.5, totalSec / 4).toFixed(1);
+        fadeInLabel.textContent = `${fadeInSlider.value}s`;
+        fadeOutSlider.value = Math.min(1.0, totalSec / 4).toFixed(1);
+        fadeOutLabel.textContent = `${fadeOutSlider.value}s`;
+
+        editorSection.classList.remove('hidden');
+        exportSection.classList.remove('hidden');
+
+        // 等區塊顯示後再繪製波形（確保 Canvas 取得正確寬度）
+        requestAnimationFrame(() => {
+          resizeAndDrawWaveform();
+          updateSelectionUI();
+        });
+
+        showToast('音軌抽取完成！可調整起訖秒數與音量');
+      } catch (err) {
+        console.error(err);
+        decodedBuffer = null;
+        showToast('無法讀取此檔案的音軌，請確認是否為常見影片或音訊格式。', true);
+      } finally {
+        loadingState.classList.add('hidden');
+        fileInput.value = ''; // 同一檔案可重選
+      }
+    });
+
+    // 繪製波形到 Canvas
+    function resizeAndDrawWaveform() {
+      if (!decodedBuffer) return;
+      const rect = waveformCanvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      waveformCanvas.width = rect.width * dpr;
+      waveformCanvas.height = rect.height * dpr;
+
+      const ctx = waveformCanvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+      const width = rect.width;
+      const height = rect.height;
+
+      ctx.clearRect(0, 0, width, height);
+
+      const channelData = decodedBuffer.getChannelData(0);
+      const step = Math.ceil(channelData.length / width);
+      const amp = height / 2;
+
+      ctx.fillStyle = '#60a5fa';
+      for (let i = 0; i < width; i++) {
+        let min = 1.0;
+        let max = -1.0;
+        for (let j = 0; j < step; j++) {
+          const datum = channelData[(i * step) + j];
+          if (datum < min) min = datum;
+          if (datum > max) max = datum;
+        }
+        const barHeight = Math.max(2, (max - min) * amp * 0.9);
+        ctx.fillRect(i, amp - barHeight / 2, 1.2, barHeight);
+      }
+    }
+
+    // resize 加入 debounce，避免旋轉或鍵盤彈出時頻繁重繪
+    window.addEventListener('resize', () => {
+      if (!decodedBuffer || editorSection.classList.contains('hidden')) return;
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        resizeAndDrawWaveform();
+        updateSelectionUI();
+      }, 80);
+    });
+
+    // 更新起訖時間 UI 與 30 秒防呆
+    function updateSelectionUI(changedSlider = null) {
+      if (!decodedBuffer) return;
+      const total = decodedBuffer.duration;
+      let start = parseFloat(startSlider.value);
+      let end = parseFloat(endSlider.value);
+
+      // 起點最多到結尾前 0.5 秒，避免長度為 0
+      if (start > total - 0.5) {
+        start = Math.max(0, total - 0.5);
+        startSlider.value = start.toFixed(1);
+      }
+
+      if (end <= start + 0.5) {
+        if (changedSlider === 'start') {
+          end = Math.min(total, start + 0.5);
+          endSlider.value = end.toFixed(1);
+        } else {
+          start = Math.max(0, end - 0.5);
+          startSlider.value = start.toFixed(1);
+        }
+      }
+
+      // 強制限制在 30 秒以內
+      if (end - start > MAX_RINGTONE_DURATION + 0.001) {
+        if (changedSlider === 'start') {
+          end = Math.min(total, start + MAX_RINGTONE_DURATION);
+          endSlider.value = end.toFixed(1);
+        } else {
+          start = Math.max(0, end - MAX_RINGTONE_DURATION);
+          startSlider.value = start.toFixed(1);
+        }
+        showToast('iPhone 鈴聲上限為 30 秒，已自動幫你對齊範圍');
+      }
+
+      const dur = Math.max(0, end - start);
+      startTimeLabel.textContent = `${start.toFixed(1)} 秒`;
+      endTimeLabel.textContent = `${end.toFixed(1)} 秒`;
+      durationBadge.textContent = `長度：${dur.toFixed(1)} 秒`;
+
+      const leftPct = (start / total) * 100;
+      const widthPct = (dur / total) * 100;
+      selectionOverlay.style.left = `${leftPct}%`;
+      selectionOverlay.style.width = `${widthPct}%`;
+    }
+
+    startSlider.addEventListener('input', () => {
+      stopPreview();
+      updateSelectionUI('start');
+    });
+    endSlider.addEventListener('input', () => {
+      stopPreview();
+      updateSelectionUI('end');
+    });
+
+    document.querySelectorAll('[data-nudge]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.nudge;
+        const slider = key === 'start' ? startSlider : endSlider;
+        slider.value = (parseFloat(slider.value) + parseFloat(btn.dataset.step)).toFixed(1);
+        stopPreview();
+        updateSelectionUI(key);
+      });
+    });
+
+    gainSlider.addEventListener('input', () => {
+      gainLabel.textContent = `${gainSlider.value}%`;
+    });
+    fadeInSlider.addEventListener('input', () => {
+      fadeInLabel.textContent = `${parseFloat(fadeInSlider.value).toFixed(1)}s`;
+    });
+    fadeOutSlider.addEventListener('input', () => {
+      fadeOutLabel.textContent = `${parseFloat(fadeOutSlider.value).toFixed(1)}s`;
+    });
+
+    // 自動計算選取區間峰值，建議最佳放大倍率（避免破音）
+    autoNormalizeBtn.addEventListener('click', () => {
+      if (!decodedBuffer) {
+        showToast('請先匯入影片或音檔', true);
+        return;
+      }
+      const startSec = parseFloat(startSlider.value);
+      const endSec = parseFloat(endSlider.value);
+      const sr = decodedBuffer.sampleRate;
+      const startIdx = Math.floor(startSec * sr);
+      const endIdx = Math.min(decodedBuffer.length, Math.floor(endSec * sr));
+
+      let maxPeak = 0;
+      for (let ch = 0; ch < decodedBuffer.numberOfChannels; ch++) {
+        const data = decodedBuffer.getChannelData(ch);
+        for (let i = startIdx; i < endIdx; i++) {
+          const absVal = Math.abs(data[i]);
+          if (absVal > maxPeak) maxPeak = absVal;
+        }
+      }
+
+      if (maxPeak <= 0.001) {
+        showToast('這段看起來幾乎是靜音喔！');
+        return;
+      }
+
+      // 目標峰值拉到 0.92，最高限制在 300%
+      const recommendedPct = Math.min(300, Math.max(50, Math.round((0.92 / maxPeak) * 100 / 10) * 10));
+      gainSlider.value = recommendedPct;
+      gainLabel.textContent = `${recommendedPct}%`;
+      showToast(`已自動最佳化音量至 ${recommendedPct}%`);
+    });
+
+    // 停止試聽
+    function stopPreview() {
+      if (previewSource) {
+        try {
+          previewSource.stop();
+        } catch (e) {}
+        previewSource = null;
+      }
+      isPlaying = false;
+      previewBtnText.textContent = '試聽裁切後效果';
+      playIcon.innerHTML = '<path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/>';
+      playhead.classList.add('hidden');
+      if (playAnimationId) {
+        cancelAnimationFrame(playAnimationId);
+        playAnimationId = null;
+      }
+    }
+
+    // 試聽裁切＋音量＋淡入淡出效果
+    previewBtn.addEventListener('click', () => {
+      if (!decodedBuffer) {
+        showToast('請先匯入影片或音檔', true);
+        return;
+      }
+      if (isPlaying) {
+        stopPreview();
+        return;
+      }
+
+      const ctx = getAudioContext();
+      const startSec = parseFloat(startSlider.value);
+      const endSec = parseFloat(endSlider.value);
+      const duration = endSec - startSec;
+      const gainVal = parseFloat(gainSlider.value) / 100;
+      const fadeIn = Math.min(parseFloat(fadeInSlider.value), duration / 2);
+      const fadeOut = Math.min(parseFloat(fadeOutSlider.value), duration / 2);
+
+      const source = ctx.createBufferSource();
+      source.buffer = decodedBuffer;
+
+      const gainNode = ctx.createGain();
+      const now = ctx.currentTime;
+
+      // 淡入淡出包絡線
+      if (fadeIn > 0) {
+        gainNode.gain.setValueAtTime(0.0001, now);
+        gainNode.gain.linearRampToValueAtTime(gainVal, now + fadeIn);
+      } else {
+        gainNode.gain.setValueAtTime(gainVal, now);
+      }
+
+      if (fadeOut > 0) {
+        gainNode.gain.setValueAtTime(gainVal, now + duration - fadeOut);
+        gainNode.gain.linearRampToValueAtTime(0.0001, now + duration);
+      }
+
+      source.connect(gainNode);
+      gainNode.connect(ctx.destination);
+
+      source.start(now, startSec, duration);
+      previewSource = source;
+      isPlaying = true;
+      playStartTime = now;
+      previewBtnText.textContent = '停止試聽';
+      playIcon.innerHTML = '<rect x="5" y="4" width="4" height="12" rx="1"/><rect x="11" y="4" width="4" height="12" rx="1"/>';
+      playhead.classList.remove('hidden');
+
+      const total = decodedBuffer.duration;
+      function updatePlayhead() {
+        if (!isPlaying) return;
+        const elapsed = ctx.currentTime - playStartTime;
+        const currentPos = startSec + elapsed;
+        if (currentPos >= endSec) {
+          stopPreview();
+          return;
+        }
+        playhead.style.left = `${(currentPos / total) * 100}%`;
+        playAnimationId = requestAnimationFrame(updatePlayhead);
+      }
+      updatePlayhead();
+
+      source.onended = () => {
+        if (isPlaying && previewSource === source) {
+          stopPreview();
+        }
+      };
+    });
+
+    // 將裁切區間與效果算成新的 AudioBuffer
+    async function renderProcessedBuffer(maxSec = MAX_RINGTONE_DURATION) {
+      const startSec = parseFloat(startSlider.value);
+      const endSec = parseFloat(endSlider.value);
+      const duration = Math.min(endSec - startSec, maxSec);
+      const sampleRate = decodedBuffer.sampleRate;
+      const numChannels = decodedBuffer.numberOfChannels;
+      const frameCount = Math.floor(duration * sampleRate);
+
+      const offlineCtx = new OfflineAudioContext(numChannels, frameCount, sampleRate);
+      const source = offlineCtx.createBufferSource();
+      source.buffer = decodedBuffer;
+
+      const gainNode = offlineCtx.createGain();
+      const gainVal = parseFloat(gainSlider.value) / 100;
+      const fadeIn = Math.min(parseFloat(fadeInSlider.value), duration / 2);
+      const fadeOut = Math.min(parseFloat(fadeOutSlider.value), duration / 2);
+
+      if (fadeIn > 0) {
+        gainNode.gain.setValueAtTime(0.0001, 0);
+        gainNode.gain.linearRampToValueAtTime(gainVal, fadeIn);
+      } else {
+        gainNode.gain.setValueAtTime(gainVal, 0);
+      }
+
+      if (fadeOut > 0) {
+        gainNode.gain.setValueAtTime(gainVal, duration - fadeOut);
+        gainNode.gain.linearRampToValueAtTime(0.0001, duration);
+      }
+
+      source.connect(gainNode);
+      gainNode.connect(offlineCtx.destination);
+      source.start(0, startSec, duration);
+
+      return await offlineCtx.startRendering();
+    }
+
+    // AudioBuffer 轉標準 16-bit PCM WAV Blob
+    function audioBufferToWavBlob(buffer) {
+      const numChannels = buffer.numberOfChannels;
+      const sampleRate = buffer.sampleRate;
+      const format = 1; // PCM
+      const bitDepth = 16;
+
+      const bytesPerSample = bitDepth / 8;
+      const blockAlign = numChannels * bytesPerSample;
+      const dataLength = buffer.length * blockAlign;
+      const bufferLength = 44 + dataLength;
+
+      const arrayBuffer = new ArrayBuffer(bufferLength);
+      const view = new DataView(arrayBuffer);
+
+      function writeString(offset, str) {
+        for (let i = 0; i < str.length; i++) {
+          view.setUint8(offset + i, str.charCodeAt(i));
+        }
+      }
+
+      writeString(0, 'RIFF');
+      view.setUint32(4, 36 + dataLength, true);
+      writeString(8, 'WAVE');
+      writeString(12, 'fmt ');
+      view.setUint32(16, 16, true);
+      view.setUint16(20, format, true);
+      view.setUint16(22, numChannels, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * blockAlign, true);
+      view.setUint16(32, blockAlign, true);
+      view.setUint16(34, bitDepth, true);
+      writeString(36, 'data');
+      view.setUint32(40, dataLength, true);
+
+      const channels = [];
+      for (let i = 0; i < numChannels; i++) {
+        channels.push(buffer.getChannelData(i));
+      }
+
+      let offset = 44;
+      for (let i = 0; i < buffer.length; i++) {
+        for (let ch = 0; ch < numChannels; ch++) {
+          let sample = Math.max(-1, Math.min(1, channels[ch][i]));
+          sample = sample < 0 ? sample * 0x8000 : sample * 0x7FFF;
+          view.setInt16(offset, sample, true);
+          offset += 2;
+        }
+      }
+
+      return new Blob([arrayBuffer], { type: 'audio/wav' });
+    }
+
+    function triggerDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+    }
+
+    // 匯出 WAV
+    exportWavBtn.addEventListener('click', async () => {
+      if (!decodedBuffer) {
+        showToast('請先匯入影片或音檔', true);
+        return;
+      }
+      stopPreview();
+      const origText = exportWavBtn.innerHTML;
+      exportWavBtn.disabled = true;
+      exportWavBtn.innerHTML = '<span>正在產生 WAV...</span>';
+
+      try {
+        const processed = await renderProcessedBuffer();
+        const wavBlob = audioBufferToWavBlob(processed);
+        const name = (fileNameInput.value.trim() || 'ringtone').replace(/[\\/:*?"<>|]/g, '_');
+        triggerDownload(wavBlob, `${name}.wav`);
+        showToast('WAV 匯出成功！可直接匯入 GarageBand');
+      } catch (err) {
+        console.error(err);
+        showToast('匯出 WAV 時發生錯誤，請重試。', true);
+      } finally {
+        exportWavBtn.disabled = false;
+        exportWavBtn.innerHTML = origText;
+      }
+    });
+
+    // 嘗試透過 MediaRecorder 匯出 M4A / 壓縮音檔
+    exportM4aBtn.addEventListener('click', async () => {
+      if (!decodedBuffer) {
+        showToast('請先匯入影片或音檔', true);
+        return;
+      }
+      stopPreview();
+
+      if (typeof MediaRecorder === 'undefined') {
+        showToast('此瀏覽器不支援直接壓縮匯出，請改用「匯出 WAV」。', true);
+        return;
+      }
+
+      // 只輸出 M4A；不支援就請使用者改用 WAV
+      const mimeType = ['audio/mp4;codecs=mp4a.40.2', 'audio/mp4']
+        .find((t) => MediaRecorder.isTypeSupported(t));
+      if (!mimeType) {
+        showToast('此瀏覽器不支援 M4A 編碼，請改用「匯出 WAV」。', true);
+        return;
+      }
+      // 須在點擊當下呼叫，iOS 才會啟動音訊
+      const ctx = getAudioContext();
+      const resumed = ctx.resume();
+      const origText = exportM4aBtn.innerHTML;
+      exportM4aBtn.disabled = true;
+      exportM4aBtn.innerHTML = '<span>錄製輸出中（請勿鎖定螢幕）...</span>';
+
+      try {
+        await resumed;
+        // 預留錄音尾端，成品才不會超過 30 秒
+        const processed = await renderProcessedBuffer(29.7);
+        const dest = ctx.createMediaStreamDestination();
+        const source = ctx.createBufferSource();
+        source.buffer = processed;
+        source.connect(dest);
+
+        const recorder = new MediaRecorder(dest.stream, { mimeType, audioBitsPerSecond: 256000 });
+        const chunks = [];
+        recorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) chunks.push(e.data);
+        };
+
+        await new Promise((resolve, reject) => {
+          recorder.onstop = resolve;
+          recorder.onerror = reject;
+          recorder.start();
+          source.start(0);
+          source.onended = () => {
+            setTimeout(() => recorder.stop(), 150);
+          };
+        });
+
+        const blob = new Blob(chunks, { type: mimeType });
+        const name = (fileNameInput.value.trim() || 'ringtone').replace(/[\\/:*?"<>|]/g, '_');
+        triggerDownload(blob, `${name}.m4a`);
+        showToast('M4A 匯出成功！');
+      } catch (err) {
+        console.error(err);
+        showToast('壓縮匯出失敗，建議改用「匯出 WAV」。', true);
+      } finally {
+        exportM4aBtn.disabled = false;
+        exportM4aBtn.innerHTML = origText;
+      }
+    });
+  </script>
+</body>
+</html>
